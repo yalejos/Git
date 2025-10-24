@@ -1,6 +1,47 @@
 <mvc:View controllerName="com.ya.git.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-    </Page>
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+    <f:DynamicPage
+        id="dynamicPage" headerExpanded="true">
+        <f:header>
+            <f:DynamicPageHeader id="PageHeader">
+                <Title id="Title" text="{i18n>title}" />
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+             <table:Table
+                id="dataTable"
+                items="{
+                    path: '/tuModelo'
+                }">
+                <table:columns>
+                    <table:Column id="_IDGenColumn1">
+                        <Text id="_IDGenText" text="ID" />
+                    </table:Column>
+                    <table:Column id="_IDGenColumn2">
+                        <Text id="_IDGenText1" text="Full Name" />
+                    </table:Column>
+                    <table:Column id="_IDGenColumn3">
+                        <Text id="_IDGenText2" text="Location" />
+                    </table:Column>
+                    <table:Column id="_IDGenColumn4">
+                        <Text id="_IDGenText3" text="Email" />
+                    </table:Column>
+                    <table:Column id="_IDGenColumn5">
+                        <Text id="_IDGenText4" text="Phone Number" />
+                    </table:Column>
+                </table:columns>
+                <table:items>
+                    <table:ColumnListItem id="_IDGenColumnListItem">
+                        <Text id="_IDGenText5" text="{ID}" />
+                        <Text id="_IDGenText6" text="{FullName}" />
+                        <Text id="_IDGenText7" text="{Location}" />
+                        <Text id="_IDGenText8" text="{Email}" />
+                        <Text id="_IDGenText9" text="{PhoneNumber}" />
+                    </table:ColumnListItem>
+                </table:items>
+            </table:Table>
+        </f:content>
+    </f:DynamicPage>
 </mvc:View>
