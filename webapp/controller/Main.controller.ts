@@ -1,24 +1,50 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
-    "sap/ui/model/json/JSONModel"
+    "sap/ui/model/json/JSONModel" // Importa JSONModel
 ], function (Controller: { extend: (arg0: string, arg1: {
     [x: string]: any; onInit: () => void; 
-}) => any; }, JSONModel: new (arg0: { tuModelo: { ID: string; FullName: string; Location: string; Email: string; PhoneNumber: string; }[]; }) => any) {
+}) => any; }, JSONModel: new (arg0: { Users: { ID: number; FullName: string; Location: string; Email: string; PhoneNumber: string; }[]; }) => any) {
     "use strict";
 
-    return Controller.extend("com.ya.git.Main", {
+    return Controller.extend("<nombre_de_la_app>.controller.Main", {
+
         onInit: function () {
-            // Crear un modelo de ejemplo
-            var oData = {
-                tuModelo: [
-                    { ID: "1", FullName: "Juan Pérez", Location: "Madrid", Email: "juan.perez@example.com", PhoneNumber: "123456789" },
-                    { ID: "2", FullName: "Ana García", Location: "Barcelona", Email: "ana.garcia@example.com", PhoneNumber: "987654321" }
-                    // Agrega más datos según sea necesario
+            // 1. Define los datos de ejemplo para la tabla
+            var aUsersData = {
+                Users: [
+                    {
+                        ID: 1001,
+                        FullName: "Alice Johnson",
+                        Location: "New York",
+                        Email: "alice.j@ejemplo.com",
+                        PhoneNumber: "+1-555-1234"
+                    },
+                    {
+                        ID: 1002,
+                        FullName: "Bob Smith",
+                        Location: "London",
+                        Email: "bob.s@ejemplo.com",
+                        PhoneNumber: "+44-20-7946-0958"
+                    },
+                    {
+                        ID: 1003,
+                        FullName: "Carlos Gomez",
+                        Location: "Madrid",
+                        Email: "carlos.g@ejemplo.com",
+                        PhoneNumber: "+34-91-123-4567"
+                    }
+                    // Agrega más objetos de usuario aquí...
                 ]
             };
 
-            var oModel = new JSONModel(oData);
-            this.getView().setModel(oModel);
+            // 2. Crea el modelo JSON
+            var oUserModel = new JSONModel(aUsersData);
+
+            // 3. Carga el modelo a nivel de componente/vista con el nombre 'dataModel'
+            // Este nombre debe coincidir con el utilizado en el binding de la vista: {dataModel>/Users}
+            this.getView().setModel(oUserModel, "dataModel");
+
+            // Si el modelo es el principal, usaría: this.getView().setModel(oUserModel);
         }
     });
 });
